@@ -12,7 +12,7 @@
 // new name, and the old cache is deleted on activation. Until then, the
 // previously-cached version keeps working offline, which is the correct
 // behavior for a field tool -- never leave someone with nothing mid-survey.
-const CACHE_VERSION = 'ves-field-assistant-v14';
+const CACHE_VERSION = 'ves-field-assistant-v15';
 
 const APP_SHELL = [
   './',
@@ -26,7 +26,16 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(APP_SHELL))
+      // cache: 'reload' bypasses the browser's HTTP cache. GitHub Pages serves
+      // files with max-age=600, and a plain cache.addAll() can store a stale
+      // copy of index.html under the NEW cache name, leaving the device stuck
+      // on the old version until the cache name changes again.
+      .then((cache) => Promise.all(APP_SHELL.map((url) =>
+        fetch(new Request(url, { cache: 'reload' })).then((response) => {
+          if (!response.ok) throw new Error('Failed to cache ' + url);
+          return cache.put(url, response);
+        })
+      )))
       .then(() => self.skipWaiting())
   );
 });

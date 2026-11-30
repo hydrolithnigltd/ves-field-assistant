@@ -283,7 +283,7 @@
       document.body.appendChild(bar);
     });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').then((reg) => {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
         // Look for a new version now, and again whenever the app is brought
         // back to the foreground (installed apps can stay open for days).
         const check = () => { try { reg.update(); } catch (e) {} };
