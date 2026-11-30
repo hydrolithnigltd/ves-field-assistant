@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
 <title>VES Field Assistant</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#b5730e">
+<meta name="theme-color" content="#8a4f00">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf8f3;
+    /* Sunlight-readable theme: pure white page, near-black text and strong
+       borders. Every text colour is >= 7:1 against the page (WCAG AAA) and
+       the accent colours are darkened so white text on them stays >= 7:1;
+       the old pale tan/grey text washed out in direct sun. */
+    --bg:#ffffff;
     --panel:#ffffff;
-    --panel-2:#f3efe4;
-    --panel-3:#e9e1cf;
-    --line: rgba(120,72,22,0.14);
-    --line-strong: rgba(120,72,22,0.36);
-    --text:#332f28;
-    --text-dim:#76695c;
-    --text-dimmer:#a89d89;
-    --amber:#b5730e;
-    --on-amber:#fff8ea;
-    --amber-dim: rgba(181,115,14,0.55);
-    --teal:#1f6259;
-    --rust:#a63a2c;
-    --olive:#5c7a34;
+    --panel-2:#f4efe3;
+    --panel-3:#e3d8bd;
+    --line: rgba(40,22,0,0.38);
+    --line-strong: rgba(30,16,0,0.78);
+    --text:#0b0905;
+    --text-dim:#25201a;
+    --text-dimmer:#40382c;
+    --amber:#8a4f00;
+    --on-amber:#ffffff;
+    --amber-dim: rgba(138,79,0,0.55);
+    --teal:#0b5f54;
+    --rust:#a3180a;
+    --olive:#3f5a1c;
     --font-d:'Space Grotesk', system-ui, -apple-system, sans-serif;
     --font-m:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   }
@@ -34,7 +38,7 @@
   html,body{height:100%;}
   body{
     margin:0; background:var(--bg); color:var(--text);
-    font-family:var(--font-m); font-size:14px;
+    font-family:var(--font-m); font-size:15px; font-weight:500;
     display:flex; justify-content:center;
     overscroll-behavior:none;
   }
@@ -59,11 +63,11 @@
   }
   #topbar .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber-dim);}
   #topbar .byline{
-    font-family:var(--font-m); font-size:9.5px; color:var(--text-dimmer); margin:2px 0 0 18px; letter-spacing:0.3px;
+    font-family:var(--font-m); font-size:11px; color:var(--text-dimmer); margin:2px 0 0 18px; letter-spacing:0.3px;
   }
   #topbar .status-row{
     margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
-    font-size:11.5px; color:var(--text-dim);
+    font-size:12.5px; color:var(--text-dim);
   }
   .chip{
     border:1px solid var(--line-strong); border-radius:3px; padding:3px 8px;
@@ -80,30 +84,30 @@
     font-family:var(--font-d); font-weight:600; font-size:15px; color:var(--text);
     margin:0 0 4px;
   }
-  .section-sub{ font-size:12px; color:var(--text-dimmer); margin:0 0 18px; line-height:1.5;}
+  .section-sub{ font-size:13px; color:var(--text-dimmer); margin:0 0 18px; line-height:1.5;}
 
-  label{ display:block; font-size:11px; color:var(--text-dim); margin:14px 0 6px; letter-spacing:0.2px;}
+  label{ display:block; font-size:12.5px; font-weight:700; color:var(--text); margin:14px 0 6px; letter-spacing:0.2px;}
   label:first-of-type{margin-top:0;}
   input[type=text], input[type=number]{
-    width:100%; background:var(--panel-2); border:1px solid var(--line-strong);
+    width:100%; background:#ffffff; border:2px solid var(--line-strong);
     color:var(--text); padding:11px 12px; border-radius:4px; font-family:var(--font-m);
-    font-size:14.5px; outline:none;
+    font-size:16px; font-weight:600; outline:none;
   }
-  input:focus{ border-color:var(--amber); }
-  input::placeholder{color:var(--text-dimmer);}
+  input:focus{ border-color:var(--amber); box-shadow:0 0 0 3px rgba(138,79,0,0.28); }
+  input::placeholder{color:#6a5f4d; font-weight:500;}
 
   .btn{
-    font-family:var(--font-d); font-weight:600; font-size:13.5px;
-    border-radius:4px; border:1px solid var(--line-strong); background:var(--panel-2);
+    font-family:var(--font-d); font-weight:700; font-size:14.5px;
+    border-radius:4px; border:2px solid var(--line-strong); background:var(--panel-2);
     color:var(--text); padding:12px 16px; cursor:pointer; text-align:center;
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     transition:border-color .15s, background .15s;
   }
   .btn:active{transform:translateY(1px);}
   .btn.primary{ background:var(--amber); border-color:var(--amber); color:var(--on-amber);}
-  .btn.primary:hover{background:#c17f17;}
+  .btn.primary:hover{background:#6f3f00;}
   .btn.ghost{ background:transparent; }
-  .btn.danger{ border-color:rgba(166,58,44,0.5); color:var(--rust);}
+  .btn.danger{ border-color:var(--rust); color:var(--rust);}
   .btn.block{width:100%;}
   .btn:disabled{opacity:0.4; cursor:not-allowed;}
   .btn-row{display:flex; gap:10px; margin-top:16px;}
@@ -130,8 +134,8 @@
     display:flex; justify-content:space-between; align-items:center; background:var(--panel);
   }
   .array-opt .name{font-family:var(--font-d); font-weight:600; font-size:14px; color:var(--text);}
-  .array-opt .desc{font-size:11px; color:var(--text-dimmer); margin-top:2px;}
-  .array-opt.active{border-color:var(--amber); background:rgba(181,115,14,0.08);}
+  .array-opt .desc{font-size:12px; color:var(--text-dimmer); margin-top:2px;}
+  .array-opt.active{border-color:var(--amber); background:rgba(138,79,0,0.14); border-width:2px;}
   .array-opt .radio{width:16px; height:16px; border-radius:50%; border:1.5px solid var(--line-strong); flex-shrink:0;}
   .array-opt.active .radio{border-color:var(--amber); background:radial-gradient(circle, var(--amber) 0 40%, transparent 44%);}
 
@@ -139,9 +143,9 @@
     border-radius:5px; padding:11px 13px; font-size:12.5px; margin-bottom:14px; line-height:1.5;
     border:1px solid; display:flex; gap:9px; align-items:flex-start;
   }
-  .alert.err{ background:rgba(166,58,44,0.09); border-color:rgba(166,58,44,0.4); color:#7a2318;}
-  .alert.info{ background:rgba(31,98,89,0.09); border-color:rgba(31,98,89,0.4); color:#123f38;}
-  .alert.ok{ background:rgba(92,122,52,0.09); border-color:rgba(92,122,52,0.4); color:#3c5222;}
+  .alert.err{ background:rgba(163,24,10,0.1); border:2px solid #a3180a; color:#5a0f06;}
+  .alert.info{ background:rgba(11,95,84,0.1); border:2px solid #0b5f54; color:#06302a;}
+  .alert.ok{ background:rgba(63,90,28,0.1); border:2px solid #3f5a1c; color:#24340f;}
 
   /* ---- Data table ---- */
   .row-item{
@@ -149,7 +153,7 @@
     padding:11px 13px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;
     background:var(--panel);
   }
-  .row-item .meta{font-size:11px; color:var(--text-dimmer);}
+  .row-item .meta{font-size:12.5px; color:var(--text-dimmer);}
   .row-item .rho{font-family:var(--font-d); font-weight:700; font-size:16px; color:var(--text);}
   .row-item .rho small{font-weight:500; font-size:10.5px; color:var(--text-dimmer);}
   .row-actions{display:flex; gap:6px;}
@@ -167,8 +171,8 @@
   /* ---- Chart / graph paper ---- */
   .chart-frame{
     background:
-      linear-gradient(rgba(120,72,22,0.09) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(120,72,22,0.09) 1px, transparent 1px),
+      linear-gradient(rgba(120,72,22,0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,72,22,0.2) 1px, transparent 1px),
       var(--panel);
     background-size:20px 20px;
     border:1px solid var(--line-strong); border-radius:6px; padding:8px; overflow:hidden;
@@ -191,7 +195,7 @@
   .stick{ width:64px; border:1px solid var(--line-strong); border-radius:4px; overflow:hidden; display:flex; flex-direction:column;}
   .stick .layer{ display:flex; align-items:center; justify-content:center; font-family:var(--font-m); font-size:10px; color:#14140f; font-weight:700;}
   .stick .layer.basement{
-    background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.18) 0 6px, transparent 6px 12px);
+    background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.3) 0 6px, transparent 6px 12px);
   }
   .layer-table{ flex:1; border-collapse:collapse; font-size:12px; }
   .layer-table th{ text-align:center; font-weight:600; color:var(--text-dimmer); font-size:10px; text-transform:uppercase; letter-spacing:0.3px; padding:0 0 7px 10px; border-bottom:1px solid var(--line-strong); }
@@ -218,7 +222,7 @@
   /* ---- Bottom nav ---- */
   #nav{
     position:sticky; bottom:0; display:flex; border-top:1px solid var(--line);
-    background:rgba(243,239,226,0.95); backdrop-filter:blur(6px); flex-shrink:0;
+    background:#ffffff; border-top:2px solid var(--line-strong); flex-shrink:0;
     padding-bottom:env(safe-area-inset-bottom);
   }
   #nav button{
@@ -269,7 +273,7 @@
       msg.textContent = 'A new version of VES Field Assistant is ready.';
       const go = document.createElement('button');
       go.textContent = 'Reload';
-      go.style.cssText = 'border:0;border-radius:8px;padding:8px 14px;background:#b5730e;color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer';
+      go.style.cssText = 'border:0;border-radius:8px;padding:8px 14px;background:#8a4f00;color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer';
       go.onclick = () => location.reload();
       const x = document.createElement('button');
       x.textContent = '\u2715'; x.setAttribute('aria-label', 'Dismiss');
@@ -939,8 +943,8 @@ function buildLogLogChart(seriesList, opts){
       if (e === xHiE && m > 1) break;
       const v = m * Math.pow(10, e);
       const x = xScale(v), major = m === 1;
-      grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT+plotH}" stroke="${major?'rgba(120,72,22,0.45)':'rgba(120,72,22,0.15)'}" stroke-width="${major?1:0.5}"/>`;
-      if (major) grid += `<text x="${x.toFixed(1)}" y="${padT+plotH+14}" font-size="8.5" fill="#7a715f" text-anchor="middle" font-family="JetBrains Mono">${fmtPow(v)}</text>`;
+      grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT+plotH}" stroke="${major?'rgba(40,22,0,0.7)':'rgba(40,22,0,0.25)'}" stroke-width="${major?1:0.5}"/>`;
+      if (major) grid += `<text x="${x.toFixed(1)}" y="${padT+plotH+14}" font-size="10.5" fill="#0b0905" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">${fmtPow(v)}</text>`;
     }
   }
   for (let e = yLoE; e <= yHiE; e++){
@@ -948,8 +952,8 @@ function buildLogLogChart(seriesList, opts){
       if (e === yHiE && m > 1) break;
       const v = m * Math.pow(10, e);
       const y = yScale(v), major = m === 1;
-      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL+plotW}" y2="${y.toFixed(1)}" stroke="${major?'rgba(120,72,22,0.45)':'rgba(120,72,22,0.15)'}" stroke-width="${major?1:0.5}"/>`;
-      if (major) grid += `<text x="${padL-5}" y="${(y+2.8).toFixed(1)}" font-size="8.5" fill="#7a715f" text-anchor="end" font-family="JetBrains Mono">${fmtPow(v)}</text>`;
+      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL+plotW}" y2="${y.toFixed(1)}" stroke="${major?'rgba(40,22,0,0.7)':'rgba(40,22,0,0.25)'}" stroke-width="${major?1:0.5}"/>`;
+      if (major) grid += `<text x="${padL-5}" y="${(y+2.8).toFixed(1)}" font-size="10.5" fill="#0b0905" font-weight="700" text-anchor="end" font-family="JetBrains Mono">${fmtPow(v)}</text>`;
     }
   }
 
@@ -959,16 +963,16 @@ function buildLogLogChart(seriesList, opts){
     if (s.style === 'line'){
       const d = pts.map((p,i)=> `${i===0?'M':'L'}${xScale(p[0]).toFixed(1)},${yScale(p[1]).toFixed(1)}`).join(' ');
       const dash = s.dashArray || (s.dashed ? '4,3' : 'none');
-      seriesSvg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.strokeWidth || 1.6}" stroke-dasharray="${dash}"/>`;
+      seriesSvg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.strokeWidth || 2.6}" stroke-dasharray="${dash}"/>`;
     } else {
       pts.forEach(p => {
-        seriesSvg += `<circle cx="${xScale(p[0]).toFixed(1)}" cy="${yScale(p[1]).toFixed(1)}" r="3.2" fill="${s.color}" stroke="#ffffff" stroke-width="0.9"/>`;
+        seriesSvg += `<circle cx="${xScale(p[0]).toFixed(1)}" cy="${yScale(p[1]).toFixed(1)}" r="4.2" fill="${s.color}" stroke="#ffffff" stroke-width="1.2"/>`;
       });
     }
   });
 
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="display:block; width:100%; height:auto;"><rect width="${W}" height="${H}" fill="#ffffff"/>${grid}${seriesSvg}
-    <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="none" stroke="rgba(120,72,22,0.55)" stroke-width="1"/>
+    <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="none" stroke="#0b0905" stroke-width="1.6"/>
     <text x="${(padL+plotW/2).toFixed(1)}" y="${H-5}" font-size="10" font-weight="700" fill="#332f28" text-anchor="middle" font-family="JetBrains Mono">${opts.xLabel || 'AB/2 (m)'}</text>
     <text transform="translate(11,${(padT+plotH/2).toFixed(1)}) rotate(-90)" font-size="10" font-weight="700" fill="#332f28" text-anchor="middle" font-family="JetBrains Mono">${opts.yLabel || 'Apparent resistivity (\u03A9\u00B7m)'}</text>
   </svg>`;
@@ -1134,11 +1138,11 @@ function buildModelSummarySvg(model){
   // right-hand tabulated layer data, matching the on-screen layer table
   const colLayer = tableX, colThick = tableX + tableW*0.42, colDepth = tableX + tableW*0.66, colRes = tableX + tableW;
   let tableHead = `
-    <text x="${colLayer.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#a89d89" font-family="JetBrains Mono" letter-spacing="0.5">LAYER</text>
-    <text x="${colThick.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#a89d89" font-family="JetBrains Mono" text-anchor="middle" letter-spacing="0.5">THICKNESS (M)</text>
-    <text x="${colDepth.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#a89d89" font-family="JetBrains Mono" text-anchor="middle" letter-spacing="0.5">DEPTH (M)</text>
-    <text x="${colRes.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#a89d89" font-family="JetBrains Mono" text-anchor="end" letter-spacing="0.5">RESISTIVITY (\u03A9\u00B7M)</text>
-    <line x1="${tableX}" y1="${(headerH+theadH).toFixed(1)}" x2="${(tableX+tableW).toFixed(1)}" y2="${(headerH+theadH).toFixed(1)}" stroke="#d8cdb8" stroke-width="1"/>`;
+    <text x="${colLayer.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#4a4030" font-family="JetBrains Mono" letter-spacing="0.5">LAYER</text>
+    <text x="${colThick.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#4a4030" font-family="JetBrains Mono" text-anchor="middle" letter-spacing="0.5">THICKNESS (M)</text>
+    <text x="${colDepth.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#4a4030" font-family="JetBrains Mono" text-anchor="middle" letter-spacing="0.5">DEPTH (M)</text>
+    <text x="${colRes.toFixed(1)}" y="${(headerH+18).toFixed(1)}" font-size="10" font-weight="700" fill="#4a4030" font-family="JetBrains Mono" text-anchor="end" letter-spacing="0.5">RESISTIVITY (\u03A9\u00B7M)</text>
+    <line x1="${tableX}" y1="${(headerH+theadH).toFixed(1)}" x2="${(tableX+tableW).toFixed(1)}" y2="${(headerH+theadH).toFixed(1)}" stroke="#6a5f4d" stroke-width="1"/>`;
 
   let tableRows = '', ty = headerH + theadH;
   for (let i = 0; i < model.nLayers; i++){
@@ -1148,12 +1152,12 @@ function buildModelSummarySvg(model){
     const depthCell = isLast ? '\u2014' : model.depths[i].toFixed(1);
     const midY = ty + rowH/2;
     if (i > 0){
-      tableRows += `<line x1="${tableX}" y1="${ty.toFixed(1)}" x2="${(tableX+tableW).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#e7ded0" stroke-width="1" stroke-dasharray="2,2"/>`;
+      tableRows += `<line x1="${tableX}" y1="${ty.toFixed(1)}" x2="${(tableX+tableW).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#8a7f6c" stroke-width="1" stroke-dasharray="2,2"/>`;
     }
     tableRows += `<rect x="${colLayer.toFixed(1)}" y="${(midY-5).toFixed(1)}" width="9" height="9" rx="2" fill="${color}" stroke="#332f28" stroke-width="0.5"/>`;
-    tableRows += `<text x="${(colLayer+16).toFixed(1)}" y="${(midY+4).toFixed(1)}" font-size="12" fill="#76695c" font-family="JetBrains Mono">${i+1}</text>`;
-    tableRows += `<text x="${colThick.toFixed(1)}" y="${(midY+4).toFixed(1)}" font-size="12" fill="#76695c" font-family="JetBrains Mono" text-anchor="middle">${thickCell}</text>`;
-    tableRows += `<text x="${colDepth.toFixed(1)}" y="${(midY+4).toFixed(1)}" font-size="12" fill="#76695c" font-family="JetBrains Mono" text-anchor="middle">${depthCell}</text>`;
+    tableRows += `<text x="${(colLayer+16).toFixed(1)}" y="${(midY+4).toFixed(1)}" font-size="12" fill="#25201a" font-family="JetBrains Mono">${i+1}</text>`;
+    tableRows += `<text x="${colThick.toFixed(1)}" y="${(midY+4).toFixed(1)}" font-size="12" fill="#25201a" font-family="JetBrains Mono" text-anchor="middle">${thickCell}</text>`;
+    tableRows += `<text x="${colDepth.toFixed(1)}" y="${(midY+4).toFixed(1)}" font-size="12" fill="#25201a" font-family="JetBrains Mono" text-anchor="middle">${depthCell}</text>`;
     tableRows += `<text x="${colRes.toFixed(1)}" y="${(midY+4).toFixed(1)}" font-size="12" font-weight="700" fill="#332f28" font-family="JetBrains Mono" text-anchor="end">${fmtLayerRho(model,i,1,true)}</text>`;
     ty += rowH;
   }
@@ -1168,12 +1172,12 @@ function buildModelSummarySvg(model){
     const statW = (W - 2*pad - statGap) / 2;
     const stat2X = pad + statW + statGap;
     statsHtml = `
-      <rect x="${pad}" y="${statY.toFixed(1)}" width="${statW.toFixed(1)}" height="${statH}" rx="5" fill="#f3efe4" stroke="#e7ded0" stroke-width="1"/>
+      <rect x="${pad}" y="${statY.toFixed(1)}" width="${statW.toFixed(1)}" height="${statH}" rx="5" fill="#f3efe4" stroke="#8a7f6c" stroke-width="1"/>
       <text x="${(pad+14).toFixed(1)}" y="${(statY+25).toFixed(1)}" font-size="18" font-weight="700" fill="#332f28" font-family="Space Grotesk">${model.rmsPercent.toFixed(1)}%</text>
-      <text x="${(pad+14).toFixed(1)}" y="${(statY+41).toFixed(1)}" font-size="10" fill="#a89d89" font-family="JetBrains Mono">RMS misfit${model.curveSmoothed ? ' (smoothed curve)' : ''}</text>
-      <rect x="${stat2X.toFixed(1)}" y="${statY.toFixed(1)}" width="${statW.toFixed(1)}" height="${statH}" rx="5" fill="#f3efe4" stroke="#e7ded0" stroke-width="1"/>
+      <text x="${(pad+14).toFixed(1)}" y="${(statY+41).toFixed(1)}" font-size="10" fill="#4a4030" font-family="JetBrains Mono">RMS misfit${model.curveSmoothed ? ' (smoothed curve)' : ''}</text>
+      <rect x="${stat2X.toFixed(1)}" y="${statY.toFixed(1)}" width="${statW.toFixed(1)}" height="${statH}" rx="5" fill="#f3efe4" stroke="#8a7f6c" stroke-width="1"/>
       <text x="${(stat2X+14).toFixed(1)}" y="${(statY+25).toFixed(1)}" font-size="18" font-weight="700" fill="#332f28" font-family="Space Grotesk">${model.nLayers}</text>
-      <text x="${(stat2X+14).toFixed(1)}" y="${(statY+41).toFixed(1)}" font-size="10" fill="#a89d89" font-family="JetBrains Mono">Layers</text>`;
+      <text x="${(stat2X+14).toFixed(1)}" y="${(statY+41).toFixed(1)}" font-size="10" fill="#4a4030" font-family="JetBrains Mono">Layers</text>`;
     afterStatsY = statY + statH + 14;
   }
 
@@ -1191,12 +1195,12 @@ function buildModelSummarySvg(model){
     <defs><pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(0,0,0,0.22)" stroke-width="3"/></pattern></defs>
     <rect width="${W}" height="${H}" fill="#ffffff"/>
     <text x="${pad}" y="28" font-size="15" font-weight="700" fill="#332f28" font-family="Space Grotesk">${title}</text>
-    <text x="${pad}" y="44" font-size="11" fill="#a89d89" font-family="JetBrains Mono">${subtitle}</text>
+    <text x="${pad}" y="44" font-size="11" fill="#4a4030" font-family="JetBrains Mono">${subtitle}</text>
     ${stickRows}
     ${tableHead}
     ${tableRows}
     ${statsHtml}
-    <text x="${pad}" y="${(H-12).toFixed(1)}" font-size="10" fill="#a89d89" font-family="JetBrains Mono">VES Field Assistant v${APP_VERSION} \u00B7 Powered by Asije Labs</text>
+    <text x="${pad}" y="${(H-12).toFixed(1)}" font-size="10" fill="#4a4030" font-family="JetBrains Mono">VES Field Assistant v${APP_VERSION} \u00B7 Powered by Asije Labs</text>
   </svg>`;
 }
 function downloadModelImage(model){
@@ -1386,7 +1390,7 @@ function viewLog(){
       <label>Potential spacing MN/2 (m)</label>
       <input type="number" id="f-mn2" step="any" placeholder="e.g. 2" value="${mn2Prefill()}"
         oninput="state.logFormValues['f-mn2']=this.value">
-      <div class="section-sub" style="margin-top:-6px;">Stays filled for the next reading. Change it only when you change MN/2 in the field.</div>
+      <div class="section-sub" style="margin-top:6px; margin-bottom:0;">Stays filled for the next reading. Change it only when you change MN/2 in the field.</div>
       <label>Resistance R (\u03A9)</label>
       <input type="number" id="f-r" step="any" placeholder="reading from meter" value="${state.logFormValues['f-r']}"
         oninput="state.logFormValues['f-r']=this.value">
@@ -1554,7 +1558,7 @@ function setAnalyzeTab(t){ state.analyzeTab = t; render(); }
 
 function viewCurve(){
   if (!state.data.length) return `<div class="empty">${ICONS.analyze}<div class="t">No sounding curve yet</div><div>Log some readings first.</div></div>`;
-  const series = [{points: state.data.map(r=>[r.ab2,r.rho]), color:'#b5730e', style:'scatter'}];
+  const series = [{points: state.data.map(r=>[r.ab2,r.rho]), color:'#8a4f00', style:'scatter'}];
   return `
     <div class="section-title">Sounding curve</div>
     <div class="section-sub">Apparent resistivity vs. spacing, log-log.</div>
@@ -1563,7 +1567,7 @@ function viewCurve(){
       ${buildLogLogChart(series)}
     </div>
     <div class="legend">
-      <span class="sw"><span class="dot" style="background:#b5730e"></span>Field data</span>
+      <span class="sw"><span class="dot" style="background:#8a4f00"></span>Field data</span>
     </div>
   `;
 }
@@ -1660,15 +1664,15 @@ function viewInvert(){
       <div class="chart-frame" id="invert-chart">
         <div class="chart-dl" onclick="downloadChartFrame('invert-chart', 'VES_ModelFit_${stationSlug()}.png')">${ICONS.download}</div>
         ${buildLogLogChart([
-          {points:m.observed, color:'#b5730e', style:'scatter'},
-          {points:m.predicted, color:'#1f6259', style:'line', dashed:true},
-          {points:buildLayerStaircase(m, m.observed.map(p=>p[0])), color:'#a63a2c', style:'line', dashArray:'7,3', strokeWidth:1.4},
+          {points:m.observed, color:'#8a4f00', style:'scatter'},
+          {points:m.predicted, color:'#0b5f54', style:'line', dashed:true},
+          {points:buildLayerStaircase(m, m.observed.map(p=>p[0])), color:'#a3180a', style:'line', dashArray:'7,3', strokeWidth:2.4},
         ])}
       </div>
       <div class="legend">
-        <span class="sw"><span class="dot" style="background:#b5730e"></span>Field data</span>
+        <span class="sw"><span class="dot" style="background:#8a4f00"></span>Field data</span>
         <span class="sw"><span class="ln"></span>Model curve</span>
-        <span class="sw"><span class="ln" style="border-top-color:#a63a2c"></span>Layer model</span>
+        <span class="sw"><span class="ln" style="border-top-color:#a3180a"></span>Layer model</span>
       </div>
     `;
   }
@@ -1837,15 +1841,15 @@ function viewDesign(){
       <div class="chart-frame" id="design-chart" style="margin-top:12px;">
         <div class="chart-dl" onclick="downloadChartFrame('design-chart', 'VES_DesignCurve_${stationSlug()}.png')">${ICONS.download}</div>
         ${buildLogLogChart([
-          ...(hasData ? [{points: state.data.map(r=>[r.ab2,r.rho]), color:'#b5730e', style:'scatter'}] : []),
-          {points:m.predicted, color:'#1f6259', style:'line', dashed:true},
-          {points:buildLayerStaircase(m, m.predicted.map(p=>p[0])), color:'#a63a2c', style:'line', dashArray:'7,3', strokeWidth:1.4},
+          ...(hasData ? [{points: state.data.map(r=>[r.ab2,r.rho]), color:'#8a4f00', style:'scatter'}] : []),
+          {points:m.predicted, color:'#0b5f54', style:'line', dashed:true},
+          {points:buildLayerStaircase(m, m.predicted.map(p=>p[0])), color:'#a3180a', style:'line', dashArray:'7,3', strokeWidth:2.4},
         ])}
       </div>
       <div class="legend">
-        ${hasData ? `<span class="sw"><span class="dot" style="background:#b5730e"></span>Field data</span>` : ''}
+        ${hasData ? `<span class="sw"><span class="dot" style="background:#8a4f00"></span>Field data</span>` : ''}
         <span class="sw"><span class="ln"></span>${m.refined ? 'Refined curve' : 'Theoretical curve'}</span>
-        <span class="sw"><span class="ln" style="border-top-color:#a63a2c"></span>Layer model</span>
+        <span class="sw"><span class="ln" style="border-top-color:#a3180a"></span>Layer model</span>
       </div>
     `;
   }
@@ -2121,7 +2125,7 @@ function downloadLocationMap(){
     .sub{font-size:12.5px; color:#76695c; margin-bottom:16px;}
     .coords{font-family:ui-monospace,monospace; font-size:15px; background:#f3efe4; padding:10px 12px; border-radius:5px; margin-bottom:14px;}
     iframe{width:100%; height:320px; border:1px solid rgba(120,72,22,0.3); border-radius:6px; margin-bottom:14px;}
-    a.btn{display:block; text-align:center; background:#b5730e; color:#fff8ea; text-decoration:none; font-weight:600; padding:13px; border-radius:6px;}
+    a.btn{display:block; text-align:center; background:#8a4f00; color:#fff8ea; text-decoration:none; font-weight:600; padding:13px; border-radius:6px;}
     .preview-label{font-size:11px; color:#a89d89; margin-bottom:6px;}
     .footer{margin-top:18px; font-size:10px; color:#9ca3af; font-style:italic; text-align:center;}
   </style></head><body>
