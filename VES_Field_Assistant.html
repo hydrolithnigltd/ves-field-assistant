@@ -1384,8 +1384,9 @@ function viewLog(){
         oninput="state.logFormValues['f-rho']=this.value">
       ` : `
       <label>Potential spacing MN/2 (m)</label>
-      <input type="number" id="f-mn2" step="any" placeholder="e.g. 2" value="${state.logFormValues['f-mn2']}"
+      <input type="number" id="f-mn2" step="any" placeholder="e.g. 2" value="${mn2Prefill()}"
         oninput="state.logFormValues['f-mn2']=this.value">
+      <div class="section-sub" style="margin-top:-6px;">Stays filled for the next reading. Change it only when you change MN/2 in the field.</div>
       <label>Resistance R (\u03A9)</label>
       <input type="number" id="f-r" step="any" placeholder="reading from meter" value="${state.logFormValues['f-r']}"
         oninput="state.logFormValues['f-r']=this.value">
@@ -1395,6 +1396,17 @@ function viewLog(){
       </div>
     </div>
   `;
+}
+/* MN/2 shown in the log form: whatever the operator has entered, or, when the
+   box is empty (new app session after a restore), the MN/2 of the last
+   standard reading, so a set of readings does not need it re-typed. */
+function mn2Prefill(){
+  const cur = state.logFormValues['f-mn2'];
+  if (cur !== '' && cur != null) return cur;
+  for (let i = state.data.length - 1; i >= 0; i--){
+    if (state.data[i].mn2 != null) return state.data[i].mn2;
+  }
+  return '';
 }
 function submitReading(){
   logError = '';
@@ -1424,7 +1436,9 @@ function submitReading(){
       }
     }
     state.data.push({array: state.arrayType, ab2, mn2, r, k, rho});
-    state.logFormValues = { 'f-ab2': '', 'f-mn2': '', 'f-r': '', 'f-rho': '' };
+    // MN/2 is kept for the next reading: it stays the same for a whole set of
+    // readings and is only changed by the operator when the set changes.
+    state.logFormValues = { 'f-ab2': '', 'f-mn2': mn2 === null ? (state.logFormValues['f-mn2'] || '') : String(mn2), 'f-r': '', 'f-rho': '' };
     render();
   } catch(e){
     logError = e.message;
@@ -2207,6 +2221,7 @@ function doReset(){
   state.data = [];
   state.lastModel = null;
   state.metadata = { project:'', location:'', station:'', geologist:'', gps:'' };
+  state.logFormValues = { 'f-ab2': '', 'f-mn2': '', 'f-r': '', 'f-rho': '' };
   state.justRestored = 0;
   state.gpsError = null;
   state.gpsNote = null;
