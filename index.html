@@ -1380,8 +1380,15 @@ function viewLog(){
       : "Standard field entry \u2014 computes apparent resistivity from your meter reading and electrode geometry."}</div>
     <div class="card">
       <label>Current spacing AB/2 (m)</label>
-      <input type="number" id="f-ab2" step="any" placeholder="e.g. 10" value="${state.logFormValues['f-ab2']}"
-        oninput="state.logFormValues['f-ab2']=this.value">
+      <input type="number" id="f-ab2" step="any" placeholder="e.g. 10" value="${ab2Prefill()}"
+        oninput="state.logFormValues['f-ab2']=this.value" onfocus="this.select()">
+      ${(() => { const s = suggestNextAb2(); if (!s) return '';
+        const last = state.data[state.data.length-1].ab2;
+        return `<div class="section-sub" style="margin-top:6px; margin-bottom:0;">Next AB/2 suggested from your previous entries (${s.basis}). Type over it to use a different value.</div>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" class="btn ghost" style="padding:8px 12px; font-size:13px;" onclick="setAb2(${s.value})">Next: ${s.value} m</button>
+          <button type="button" class="btn ghost" style="padding:8px 12px; font-size:13px;" onclick="setAb2(${last})">Same AB/2: ${last} m (new MN/2)</button>
+        </div>`; })()}
       ${isRhoMode ? `
       <label>Apparent Resistivity (\u03A9\u00B7m)</label>
       <input type="number" id="f-rho" step="any" placeholder="e.g. 150" value="${state.logFormValues['f-rho']}"
@@ -1404,6 +1411,42 @@ function viewLog(){
 /* MN/2 shown in the log form: whatever the operator has entered, or, when the
    box is empty (new app session after a restore), the MN/2 of the last
    standard reading, so a set of readings does not need it re-typed. */
+/* Next AB/2 suggestion. Looks at the distinct AB/2 values already logged:
+   - last three equally spaced in ratio (1, 2, 4 -> 8)  -> continue the ratio
+   - last three equally spaced in steps (10, 20, 30)   -> continue the step
+   - otherwise                                          -> next value in the
+     usual Schlumberger sequence above the last AB/2.
+   It is only a prompt: the operator can overwrite it or tap "Same AB/2". */
+const STD_AB2_SEQ = [1,1.5,2,3,4,6,8,10,15,20,25,30,40,50,60,80,100,120,150,200,250,300,400,500,600,800,1000,1500,2000];
+function suggestNextAb2(){
+  const seq = [];
+  state.data.forEach(d => { if (!seq.length || seq[seq.length-1] !== d.ab2) seq.push(d.ab2); });
+  if (!seq.length) return null;
+  const c = seq[seq.length-1];
+  const round = v => Number(v.toFixed(2));
+  // Three consecutive values of the standard sequence (e.g. 1, 1.5, 2) are
+  // followed by the next standard value, not by a coincidental ratio or step.
+  const idx = STD_AB2_SEQ.indexOf(c);
+  const onStd = idx >= 2 && STD_AB2_SEQ[idx-1] === seq[seq.length-2] && STD_AB2_SEQ[idx-2] === seq[seq.length-3];
+  if (seq.length >= 3 && !onStd){
+    const b = seq[seq.length-2], a = seq[seq.length-3];
+    const r1 = b / a, r2 = c / b, d1 = b - a, d2 = c - b;
+    if (r2 > 1.05 && Math.abs(r1 - r2) / r2 < 0.015) return {value: round(c * r2), basis: 'ratio \u00D7' + round(r2)};
+    if (d2 > 0 && Math.abs(d1 - d2) / d2 < 0.015) return {value: round(c + d2), basis: 'steps of ' + round(d2)};
+  }
+  const nxt = STD_AB2_SEQ.find(v => v > c + 1e-9);
+  return nxt ? {value: nxt, basis: 'standard sequence'} : null;
+}
+function ab2Prefill(){
+  const cur = state.logFormValues['f-ab2'];
+  if (cur !== '' && cur != null) return cur;
+  const s = suggestNextAb2();
+  return s ? s.value : '';
+}
+function setAb2(v){
+  state.logFormValues['f-ab2'] = String(v);
+  const i = el('f-ab2'); if (i){ i.value = v; i.focus(); i.select(); }
+}
 function mn2Prefill(){
   const cur = state.logFormValues['f-mn2'];
   if (cur !== '' && cur != null) return cur;
@@ -1444,6 +1487,8 @@ function submitReading(){
     // readings and is only changed by the operator when the set changes.
     state.logFormValues = { 'f-ab2': '', 'f-mn2': mn2 === null ? (state.logFormValues['f-mn2'] || '') : String(mn2), 'f-r': '', 'f-rho': '' };
     render();
+    // AB/2 and MN/2 are already filled in for the next reading, so go straight to the meter value.
+    setTimeout(() => { const n = el('f-r') || el('f-rho'); if (n) n.focus(); }, 0);
   } catch(e){
     logError = e.message;
     render();
